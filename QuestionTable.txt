@@ -1,0 +1,10 @@
+CREATE TABLE question (
+    question_id INT PRIMARY KEY AUTO_INCREMENT,
+    question_text VARCHAR(500) NOT NULL,
+    option_a VARCHAR(255) NOT NULL,
+    option_b VARCHAR(255) NOT NULL,
+    option_c VARCHAR(255),
+    option_d VARCHAR(255),
+    correct_option CHAR(1) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

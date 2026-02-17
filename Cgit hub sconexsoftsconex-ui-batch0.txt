@@ -1,0 +1,43 @@
+C:\git hub sconexsoft\sconex-ui-batch\07-React\react-app01> npm create vite
+
+> react-app01@0.0.0 npx
+> create-vite
+
+√ Project name: ... react-app01
+? Select a framework: » - Use arrow-keys. Return to submit.
+? Select a framework: » - Use arrow-keys. Return to submit.
+? Select a framework: » - Use arrow-keys. Return to submit.
+√ Select a framework: » React
+√ Select a variant: » TypeScript
+
+Scaffolding project in C:\git hub sconexsoft\sconex-ui-batch\07-React\react-app01\react-app01...
+
+Done. Now run:
+
+  cd react-app01
+  npm install
+  npm run dev
+
+PS C:\git hub sconexsoft\sconex-ui-batch\07-React\react-app01> npm install
+
+up to date, audited 185 packages in 2s
+
+46 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+PS C:\git hub sconexsoft\sconex-ui-batch\07-React\react-app01> npm run dev
+
+> react-app01@0.0.0 dev
+> vite
+
+
+  VITE v6.1.0  ready in 1996 ms
+
+  ➜  Local:   http://localhost:5173/
+  ➜  Network: use --host to expose
+  ➜  press h + enter to show help
+
+
+
+

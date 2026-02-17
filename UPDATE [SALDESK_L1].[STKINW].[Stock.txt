@@ -1,0 +1,1 @@
+UPDATE [SALDESK_L1].[STKINW].[StockInwardMaster] SET RecordStatus = 'N' WHERE ProcessedStatus = 'N' AND InwardNumber BETWEEN 5 AND 100;

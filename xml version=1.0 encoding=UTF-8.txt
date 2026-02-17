@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+code if we encounter any error in pom.xml in eclipse:-
+
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+
+
+
+changed code in vs:
+
+ecomuserrepository:
+
+package com.sconexsoft.ecom.repo;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.sconexsoft.ecom.entity.EcomUser;
+
+
+public interface EcomUserRepository extends JpaRepository<EcomUser, Integer> {
+
+
+created utility package and in that i have created a class crear=tr utility class in eclipse
+
+3CREATED AUTHORISATION CLASS NAMED ECOMAUTH
+4created config package and in that created securityconfig

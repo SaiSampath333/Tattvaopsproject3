@@ -1,0 +1,137 @@
+1 in postman put "post" and after that http://localhost:8888/api/auth and click on send and in body section give the details  {
+    "email":"admin@email.com",
+    "password":"admin"
+}
+
+2 Token will be generated and coopy that token and paste in the token section in authorisation section and click on "get" http://localhost:8888/products and click on send you will get all the data instead of products we use orders,dealers etc also.
+
+
+
+
+http://localhost:8081/api/resume
+
+import React from "react";
+
+const DownloadExcel = () => {
+    const handleDownload = async () => {
+        try {
+            const response = await fetch("http://localhost:8081/api/resume/parse-and-download");
+            const blob = await response.blob();
+
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "data.xlsx";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        } catch (error) {
+            console.error("Error downloading file:", error);
+        }
+    };
+
+    return <button onClick={handleDownload}>Download Excel</button>;
+};
+
+export default DownloadExcel;
+
+ @PostMapping("/parse-and-download")
+    public ResponseEntity<byte[]> parseAndDownloadResume(@RequestParam("file") MultipartFile file,
+                                                         @RequestParam("skill") String skillRequirement) throws IOException {
+        ResumeRecord record = resumeParser.processPDF(file.getBytes(), skillRequirement);
+        if (record == null) {
+            return ResponseEntity.badRequest().body("No matching skills found in the resume".getBytes());
+        }
+
+        // Generate Excel file
+        byte[] excelData = generateExcel(record);
+
+        // Set response headers for file download
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+        headers.setContentDispositionFormData("attachment", "parsed_resume.xlsx");
+
+        return ResponseEntity.ok().headers(headers).body(excelData);
+    }
+
+
+
+sureshnanipalli@gmail.com
+
+
+
+
+
+
+How to genearate a jar file in eclipse:-
+
+right click on project 
+select debug and right click on it and select maven build
+in that give "clean package" it will generate the jar file
+
+
+
+import React, { useState } from "react";
+import axios from "axios";
+
+const ResumeParser = () => {
+  const [file, setFile] = useState(null);
+  const [skill, setSkill] = useState("");
+
+  const handleFileChange = (event) => {
+    setFile(event.target.files[0]);
+  };
+
+  const handleSkillChange = (event) => {
+    setSkill(event.target.value);
+  };
+
+  const handleUpload = async () => {
+    if (!file || !skill) {
+      alert("Please select a file and enter a skill.");
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append("file", file);
+    formData.append("skill", skill);
+
+    try {
+      const response = await axios.post(
+        "http://localhost:8081/api/resume/parse-and-download",
+        formData,
+        {
+          responseType: "blob", // Important for downloading files
+        }
+      );
+
+      // Create a Blob from the response
+      const url = window.URL.createObjectURL(new Blob([response.data]));
+      const link = document.createElement("a");
+      link.href = url;
+      link.setAttribute("download", "parsed_resume.xlsx"); // Set file name
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    } catch (error) {
+      console.error("Error downloading the file:", error);
+    }
+  };
+
+  return (
+    <div>
+      <h2>Upload Resume to Parse and Download Excel</h2>
+      <input type="file" onChange={handleFileChange} />
+      <input
+        type="text"
+        placeholder="Enter skill requirement"
+        value={skill}
+        onChange={handleSkillChange}
+      />
+      <button onClick={handleUpload}>Upload & Download Excel</button>
+    </div>
+  );
+};
+
+export default ResumeParser;
+

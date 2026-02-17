@@ -1,0 +1,29 @@
+installing of angular in vs:
+Create afile in folder
+give command npm install -g @angular/cli
+After that give command Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+creat project:--
+--ng new my-angular-app
+--cd my-angular-app
+--ng serve  --open
+
+
+
+JS:-
+Const:Always declare a variable with const when you know that the value should not be changed.
+
+const PI = 3.14159265359;
+
+Let:Variables declared inside a { } block cannot be accessed from outside the block:
+
+{
+  let x = 2;
+}// x can NOT be used here
+
+
+Var:Variables declared with the var keyword can NOT have block scope:
+
+{
+  var x = 2;
+}
+// x CAN be used here
